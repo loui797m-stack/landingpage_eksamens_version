@@ -29,6 +29,7 @@
   /* Typografi */
   --font-display: 'Anton', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --font-size-display: clamp(64px, 12vw, 200px);
 }
 
 /* Gør det nemmere at beregne størrelser på alle elementer */
@@ -62,7 +63,9 @@ h1, h2 {
 }
 
 /* Responsiv størrelse på overskrifter */
-h1 { font-size: clamp(64px, 12vw, 200px); }
+h1 {
+  font-size: var(--font-size-display);
+}
 h2 { font-size: clamp(48px, 8vw, 120px); }
 
 /* Container holder indholdet centreret og begrænser bredden til 1200px */
@@ -325,6 +328,11 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   padding-block: var(--space-2);
   transform: skewY(-3deg); /*Bjælken skrånes, men siderne forbliver lodrette.*/
   overflow: hidden;
+/* Overlapper sektionerne over og under */
+  margin-top: -30px; /*Trækker tickeren op over heroens baggrundsbillede.*/
+  margin-bottom: -30px; /*Trækker den næste sektion tættere på tickeren.*/
+  position: relative;
+  z-index: 2;
 }
 
 /* Rullende tekst */
@@ -344,6 +352,7 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
    min-width: 10vw;
 }
 /* Animation fra højre mod venstre */
+/* Jeg bruger CSS-animation med keyframes til at skabe en kontinuerlig bevægelse uden brug af JavaScript.*/ 
 @keyframes ticker_scroll {
   from {
     transform: translateX(0);
@@ -359,16 +368,12 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   animation-play-state: paused;
 }
 
-/* Tilgængelighed: mindre bevægelse */
-@media (prefers-reduced-motion: reduce) {
-  .ticker_track {
-    animation: none;
-  }
-}
 
 /* =========================
    HERO - RESPONSIV
    ========================= */
+
+/*jeg bruger media queries til at tilpasse layout, typografi og afstande til forskellige skærmstørrelser.*/
 
 /* Tablet */
 @media (max-width: 768px) {
@@ -453,4 +458,54 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   .ticker_track {
     font-size: 16px;
   }
+}
+
+/* =========================
+   NØGLETAL
+   ========================= */
+
+/* Fjerner listens standardmarkeringer */
+.stats_list {
+  list-style: none;
+  margin-block: 0;
+}
+
+/* Layout for hver række */
+.stats_row {
+  display: grid; /*Grid, fordi jrg gerne vil have tre faste, gennemgående kolonner.*/
+  grid-template-columns: 1fr 1fr 180px; /*1fr betyder én andel af den ledige plads. 180px betyder en fast kolonnebredde.*/
+  align-items: baseline; /*sørger for, at teksterne står langs samme grundlinje, selvom de har forskellige skriftstørrelser.*/
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--border-light);
+}
+
+
+.stats_number {
+  color: var(--text-primary-light);
+}
+
+.stats_unit {
+  color: var(--accent);
+  text-align: right;
+}
+
+
+
+/* Store tal og enheder */
+.stats_number,
+.stats_unit {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 12vw, 200px);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* Beskrivelse af nøgletallene */
+.stats_label {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 1.5vw, 18px);
+  font-weight: 600;
+  text-transform: uppercase;
 }

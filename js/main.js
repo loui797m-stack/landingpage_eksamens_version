@@ -165,3 +165,50 @@ menu.addEventListener('click', function (event) {
     toggle.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* ==================================
+   3. COUNT-UP ANIMATION
+   ================================== */
+
+// Find alle tal, der skal animeres
+const counters = document.querySelectorAll('[data-target]');//Finder alle elementer med data-target.
+
+// Funktion, der tæller et tal op
+function countUp(element) {
+  const target = Number(element.dataset.target); 
+  let count = 0;
+
+  const timer = setInterval(function () { //Gentager en funktion med et bestemt tidsinterval.
+    count++; //Lægger 1 til tallet.
+    element.textContent = count; //Ændrer teksten i HTML-elementet.
+
+    // Stop, når målet er nået
+    if (count >= target) {
+      clearInterval(timer); //Stopper gentagelsen.
+    }
+  }, 1500 / target); //tallene skal blive færdige nogenlunde samtidig, selvom de tæller op til forskellige værdier.
+}
+// Holder øje med, hvornår nøgletallene bliver synlige
+const counterObserver = new IntersectionObserver(
+  function (entries) {
+
+    entries.forEach(function (entry) {
+
+      if (entry.isIntersecting) {
+
+        countUp(entry.target);
+
+        // Animationen skal kun køre én gang
+        counterObserver.unobserve(entry.target);
+      }
+
+    });
+
+  },
+  { threshold: 0.2 }
+);
+
+// Hold øje med hvert tal
+counters.forEach(function (counter) {
+  counterObserver.observe(counter);
+});
