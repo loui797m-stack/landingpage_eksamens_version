@@ -509,3 +509,191 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   font-weight: 600;
   text-transform: uppercase;
 }
+
+/* =========================
+   FUNKTIONER
+   ========================= */
+
+/* Layout med to kolonner */
+.features_layout {
+  display: grid;
+  grid-template-columns: 30% 1fr; /*betyder, at den første kolonne optager 30 % af containerens bredde, 
+  mens den anden optager den resterende plads efter mellemrummet.*/
+  gap: var(--space-6);
+}
+
+/* Produktbillede */
+.features_watch {
+  margin: 0;
+}
+
+/* Liste med funktioner */
+.features_list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 48px;
+  border-left: 1px solid var(--border-light);
+}
+
+/* Placering af hver funktion */
+.features_item {
+  min-height: 630px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Funktionernes overskrifter */
+.features_item h2 {
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+/* Funktionernes beskrivelser */
+.features_item p {
+  font-size: 16px;
+  margin: 0;
+}
+/* Uret følger med ved scrolling */
+.features_watch {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+
+/* Skrå overgang til funktioner */
+.features {
+  background: var(--bg-primary);
+  clip-path: polygon(0 80px, 23% 80px, 100% 0, 100% 100%, 0 100%); /*Bestemmer elementets synlige form. polygon Danner en form ud fra koordinater.*/
+  padding-top: 120px; 
+}
+
+.stats {
+  padding-bottom: 176px;
+  margin-bottom: -80px; /*Den negative margin gør, at den lyse baggrund fra nøgletallene fortsætter ind bag den skrå overgang.*/
+}
+
+/* Funktioner - tablet og mobil */
+@media (max-width: 768px) {
+
+  .features_layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .features_watch {
+    position: static;
+    max-width: 250px;
+    margin: 0 auto;
+  }
+
+  .features_list {
+    border-left: none;
+    padding: 0;
+  }
+
+  .features_item {
+    min-height: auto; /*Fjerner  tidligere minimumshøjde på 630 px.*/
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .features {
+    clip-path: polygon(0 32px, 23% 32px, 100% 0, 100% 100%, 0 100%);
+    padding-top: 64px;
+  }
+
+  .stats {
+    padding-bottom: 96px;
+    margin-bottom: -32px;
+  }
+}
+
+/* =========================
+   RESTITUTION
+   ========================= */
+
+.recovery_layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Stor restitutionsscore */
+.recovery_score {
+  font-family: var(--font-display);
+  font-size: clamp(120px, 36vw, 520px);
+  color: var(--accent);
+  line-height: 1;
+  margin: 0;
+}
+
+/* Lille orange overskrift */
+.recovery_label {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-2);
+}
+
+/* Hovedbudskab */
+.recovery_content h2 {
+  font-size: clamp(32px, 6vw, 96px);
+  margin-bottom: var(--space-4);
+}
+
+
+/* Søvninformation */
+.recovery_sleep {
+  font-size: 16px;
+  color: var(--text-muted-dark);
+  margin-top: var(--space-2);
+}
+
+/* Statuslinjens baggrund */
+.recovery_bar {
+  width: 85%;
+  height: 2px;
+  background: var(--border-light);
+}
+
+/* Den orange del af linjen */
+.recovery_bar span {
+  display: block; /*Et span er normalt et inline-element. Ved at ændre det til block kan vi styre dets bredde og højde.*/
+  width: 83%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s ease-out;
+}
+
+/* Viser statuslinjen, når sektionen bliver synlig */
+.recovery_bar.is-visible span {
+  transform: scaleX(1);
+}
+
+/* Restitution - tablet og mobil */
+@media (max-width: 768px) {
+
+  .recovery_layout {
+    grid-template-columns: 1fr; /*Grid fra to kolonner til én kolonne, så tallet placeres over teksten på mindre skærme.*/
+    gap: var(--space-4);
+  }
+
+  .recovery_score {
+    font-size: clamp(120px, 50vw, 350px);
+    text-align: center;
+  }
+
+  .recovery_content h2 {
+    font-size: clamp(32px, 8vw, 64px);
+  }
+
+  .recovery_sleep {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

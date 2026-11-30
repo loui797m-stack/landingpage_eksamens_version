@@ -167,7 +167,7 @@ menu.addEventListener('click', function (event) {
 });
 
 /* ==================================
-   3. COUNT-UP ANIMATION
+   3. op-tæller Animation
    ================================== */
 
 // Find alle tal, der skal animeres
@@ -212,3 +212,32 @@ const counterObserver = new IntersectionObserver(
 counters.forEach(function (counter) {
   counterObserver.observe(counter);
 });
+
+/* ==================================
+   4. RESTITUTION - STATUSLINJE
+   ================================== */
+
+// Find statuslinjen
+const recoveryBar = document.querySelector('.recovery_bar');
+
+// Hold øje med, hvornår linjen bliver synlig
+const recoveryObserver = new IntersectionObserver(
+  function (entries) {
+
+    entries.forEach(function (entry) {
+
+      if (entry.isIntersecting) {
+        recoveryBar.classList.add('is-visible');
+
+        // Animationen skal kun køre én gang
+        recoveryObserver.unobserve(recoveryBar);
+      }
+
+    });
+
+  }
+);
+
+if (recoveryBar) {
+  recoveryObserver.observe(recoveryBar);
+}
