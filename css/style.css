@@ -218,10 +218,239 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   }
 
   /* Viser mobilmenuen, når klassen is-open tilføjes */
-  .nav__links.is-open {
+  .nav_links.is-open {
     display: flex;
   }
   .nav_logo img {
     height: 32px; 
+  }
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero {
+  background-image: url("../img/hovedeBillede.jpeg");
+  background-size: cover; /* bruger cover, fordi billede skal fylder hele heroens baggrund.*/
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 820px;
+}
+
+/* Heroens indhold og placering */
+.hero .container {
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+/* Heroens produktnavn */
+.hero_label {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin: 0 0 var(--space-2);
+}
+
+/* Heroens hovedoverskrift */
+.hero h1 {
+  color: var(--text-primary-dark);
+  margin-bottom: var(--space-4);
+}
+
+/* Heroens beskrivende tekst */
+.hero_text {
+  max-width: 400px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.hero .container {
+  position: relative;
+  min-height: 820px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+/* Placering af pulsmåling */
+.hero_bpm {
+  position: absolute;
+  top: 32px;
+  right: 64px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Placering af beskrivelse og knapper */
+.hero_bottom {
+  display: flex;
+  justify-content: space-between; /* Fordeler pladsen mellem elementerne i hver sin ende */
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Gruppering af heroens knapper */
+.hero_buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Sekundært link */
+.hero_link {
+  color: var(--text-primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hero_link:hover {
+  color: var(--accent);
+}
+
+/* Orange skrå ticker */
+.ticker {
+  background: var(--accent);
+  color: var(--text-primary-light);
+  padding-block: var(--space-2);
+  transform: skewY(-3deg); /*Bjælken skrånes, men siderne forbliver lodrette.*/
+  overflow: hidden;
+}
+
+/* Rullende tekst */
+.ticker_track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  animation: ticker_scroll 20s linear infinite;
+}
+
+.ticker_track span {
+  white-space: nowrap;
+  padding-right: 32px;
+   min-width: 10vw;
+}
+/* Animation fra højre mod venstre */
+@keyframes ticker_scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sætter animationen på pause ved hover */
+.ticker:hover .ticker_track {
+  animation-play-state: paused;
+}
+
+/* Tilgængelighed: mindre bevægelse */
+@media (prefers-reduced-motion: reduce) {
+  .ticker_track {
+    animation: none;
+  }
+}
+
+/* =========================
+   HERO - RESPONSIV
+   ========================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+
+  .hero,
+  .hero .container {
+    min-height: 720px;
+  }
+
+  .hero .container {
+    padding-bottom: 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 120px);
+  }
+
+  .hero_bpm {
+    top: 24px;
+    right: 24px;
+    font-size: 40px;
+  }
+
+  .hero_bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .hero_text {
+    font-size: 16px;
+  }
+
+  .ticker_track {
+    font-size: 18px;
+  }
+}/* Mobil */
+@media (max-width: 480px) {
+
+  .hero,
+  .hero .container {
+    min-height: 640px;
+  }
+
+  .hero .container {
+    padding-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 12vw, 64px);
+  }
+
+  .hero_label {
+    font-size: 16px;
+  }
+
+  .hero_bpm {
+    top: 16px;
+    right: 16px;
+    font-size: 32px;
+  }
+
+  .hero_buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  .hero_buttons .btn {
+    justify-content: center;
+  }
+
+  .hero_link {
+    text-align: center;
+  }
+
+  .ticker {
+    padding-block: 12px;
+  }
+
+  .ticker_track {
+    font-size: 16px;
   }
 }
