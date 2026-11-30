@@ -12,9 +12,9 @@ Forbedret landingpage for fitnessarmbåndet **PULSE Core** (fiktivt produkt, 1.2
 
 ## Links
 
-|                          | Link                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Live side (GitHub Pages) | [https://loui797m-stack.github.io/landingpage_eksamens_version/L]                                                  |
-| Kode (GitHub repository) | [https://github.com/loui797m-stack/landingpage_eksamens_version.git]                                               |
-| Figma designfil          | [https://www.figma.com/design/IFekWoAM933zByboZcGGSB/Eksamen-1.-semester-e26?node-id=0-1&p=f&t=cwLlC3KuPTn5nzuK-0] |
-| Figma prototype          | [https://www.figma.com/proto/IFekWoAM933zByboZcGGSB/Eksamen-1.-semester-e26?node-id=331-4247&t=cwLlC3KuPTn5nzuK-1] |
+|                 | Link                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Live side       | [[GitHub Page](https://loui797m-stack.github.io/landingpage_eksamens_version/)]                                    |
+| Kode            | [[GitHub repository](https://github.com/loui797m-stack/landingpage_eksamens_version.git)]                          |
+| Figma designfil | [https://www.figma.com/design/IFekWoAM933zByboZcGGSB/Eksamen-1.-semester-e26?node-id=0-1&p=f&t=cwLlC3KuPTn5nzuK-0] |
+| Figma prototype | [https://www.figma.com/proto/IFekWoAM933zByboZcGGSB/Eksamen-1.-semester-e26?node-id=331-4247&t=cwLlC3KuPTn5nzuK-1] |
