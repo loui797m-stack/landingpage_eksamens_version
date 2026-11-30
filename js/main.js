@@ -241,3 +241,31 @@ const recoveryObserver = new IntersectionObserver(
 if (recoveryBar) {
   recoveryObserver.observe(recoveryBar);
 }
+
+/* ==================================
+   5. VALG AF SPORTSGREN
+   ================================== */
+
+// Find alle sportskort
+const sportCards = document.querySelectorAll('.sport_card');
+
+// Gennemgå hvert sportskort
+sportCards.forEach(function (card) {
+
+  const button = card.querySelector('.sport_title');
+
+  button.addEventListener('click', function () {
+
+    // Gør alle sportskort inaktive
+    sportCards.forEach(function (item) {
+      item.classList.remove('is-active');
+      item.querySelector('.sport_title')
+        .setAttribute('aria-expanded', 'false');
+    });
+
+    // Gør det valgte sportskort aktivt
+    card.classList.add('is-active');
+    button.setAttribute('aria-expanded', 'true');
+
+  });
+});x

@@ -329,8 +329,8 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   transform: skewY(-3deg); /*Bjælken skrånes, men siderne forbliver lodrette.*/
   overflow: hidden;
 /* Overlapper sektionerne over og under */
-  margin-top: -30px; /*Trækker tickeren op over heroens baggrundsbillede.*/
-  margin-bottom: -30px; /*Trækker den næste sektion tættere på tickeren.*/
+  margin-top: -32px; /*Trækker tickeren op over heroens baggrundsbillede.*/
+  margin-bottom: -32px; /*Trækker den næste sektion tættere på tickeren.*/
   position: relative;
   z-index: 2;
 }
@@ -695,5 +695,157 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   .recovery_sleep {
     font-size: 14px;
     line-height: 1.5;
+  }
+}
+
+/* =========================
+   SPORTS GRENE
+   ========================= */
+
+.sports_header {
+  display: flex;
+  align-items: flex-start;
+  padding-block: var(--space-4);
+}
+
+.section_arrow {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.sports_header h2 {
+  font-size: clamp(40px, 7vw, 100px);
+}
+/* Liste med sportsgrene */
+.sports_list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fælles styling af sportskort */
+.sport_card {
+  flex: 1;
+  min-width: 0;
+  min-height: 800px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: flex 0.5s ease;
+}
+
+/* Det aktive sportskort */
+.sport_card.is-active {
+  flex: 2.2; /*giver det aktive kort 2,2 gange så stor en andel af den ledige plads som hvert af de andre kort.*/
+}
+
+/* Sportsgrenenes baggrundsbilleder */
+.sport_strength {
+  background-image: url("../img/styrke.jpeg");
+}
+
+.sport_running {
+  background-image: url("../img/løb.jpeg");
+}
+
+.sport_swimming {
+  background-image: url("../img/swim.jpeg");
+}
+
+.sport_cycling {
+  background-image: url("../img/cykel.jpeg");
+}
+
+/* Overskrifter på sportskort */
+.sport_title {
+  position: absolute;
+  bottom: 64px;
+  left: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 80px);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--bg-light);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  writing-mode: vertical-rl; /*Gør skriveretningen lodret.*/
+  transform: rotate(180deg); /*Vender teksten, så den læses nedefra og op.*/
+}
+/* Overskrift på det aktive kort */
+.sport_card.is-active .sport_title {
+  writing-mode: horizontal-tb;
+  transform: none;
+  bottom: 180px;
+}
+
+/* Skjuler information på inaktive kort */
+.sport_info {
+  display: none;
+  position: absolute;
+  bottom: 64px;
+  left: 24px;
+  right: 24px;
+  color: var(--text-primary-dark);
+}
+
+/* Viser information på det aktive kort */
+.sport_card.is-active .sport_info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sport_info p {
+  font-size: 16px;
+  margin: 0;
+  max-width: 280px;
+}
+
+.sport_info .btn {
+  flex-shrink: 0;
+}
+/* Sportssektion - tablet og mobil */
+@media (max-width: 768px) {
+
+  .sports_list {
+    flex-direction: column; /*Kortene placeres under hinanden.*/
+  }
+
+  .sport_card {
+    flex: none;/*Fjerner den tidligere fleksible størrelsesfordeling.*/
+    min-height: 160px; /*Højden på de inaktive kort.*/
+    transition: min-height 0.5s ease; /*Gør udvidelsen af kortet glidende.*/
+  }
+
+  .sport_card.is-active {
+    flex: none;
+    min-height: 450px;/*Højden på det aktive kort.*/
+  }
+
+  .sport_title {
+    writing-mode: horizontal-tb; /*Gør teksten vandret.*/
+    transform: none; /*Fjerner rotationen af teksten.*/
+    font-size: clamp(32px, 6vw, 56px);
+    bottom: 24px;
+    left: 24px;
+  }
+
+  .sport_card.is-active .sport_title {
+    bottom: 160px;
+  }
+
+  .sport_info {
+    bottom: 24px;
+  }
+
+  .sport_card.is-active .sport_info {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
