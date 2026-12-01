@@ -276,13 +276,25 @@
 
             <!-- Valg af appvisning -->
             <nav class="app_buttons">
-              <button type="button" class="app_button is-active">Puls</button>
+              <button
+                type="button"
+                class="app_button is-active"
+                data-app="puls"
+              >
+                Puls
+              </button>
 
-              <button type="button" class="app_button">Uge</button>
+              <button type="button" class="app_button" data-app="uge">
+                Uge
+              </button>
 
-              <button type="button" class="app_button">Løb</button>
+              <button type="button" class="app_button" data-app="loeb">
+                Løb
+              </button>
 
-              <button type="button" class="app_button">Søvn</button>
+              <button type="button" class="app_button" data-app="soevn">
+                Søvn
+              </button>
             </nav>
 
             <p id="app_description">
@@ -295,7 +307,7 @@
             <section class="app_features">
               <img src="img/graphiteBlack.png" alt="PULSE Core sportsur" />
 
-              <ul>
+              <ul id="app_feature_list">
                 <li>Præcis pulsmåling og HRV-analyse</li>
                 <li>Automatisk synkronisering med PULSE Core</li>
               </ul>

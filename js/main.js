@@ -267,3 +267,90 @@ sportCards.forEach(function (card) { //Gennemgår kortene ét ad gangen.
 
 /*Jeg har valgt klik på overskrifterne frem for hover, 
 så interaktionen også kan fungere på touchskærme og med tastatur.*/
+
+/* ------- 6. PULSE ATHLETIC APP ------- */
+
+// Data til appens fire visninger
+const appData = {
+
+  puls: {
+    image: 'img/puls.png',
+    alt: 'PULSE Athletic app med pulsoversigt',
+    description: 'Følg din puls døgnet rundt, se præcise tendenser og få fuldt overblik over din træning direkte på telefonen. Appen synkroniserer automatisk med dit PULSE Core ur, så du altid har præcis indsigt i dit helbred og din ydeevne.',
+    features: [
+      'Præcis pulsmåling og HRV-analyse',
+      'Automatisk synkronisering med PULSE Core'
+    ]
+  },
+
+  uge: {
+    image: 'img/uge.png',
+    alt: 'PULSE Athletic app med ugeoversigt',
+    description: 'Få overblik over ugens aktiviteter og følg din udvikling over tid.',
+    features: [
+      'Samlet overblik over ugens træning',
+      'Følg din personlige udvikling'
+    ]
+  },
+
+  loeb: {
+    image: 'img/loeb.png',
+    alt: 'PULSE Athletic app med løbedata',
+    description: 'Følg din løberute, distance og tempo direkte i appen.',
+    features: [
+      'Præcis GPS-registrering',
+      'Overblik over distance og tempo'
+    ]
+  },
+
+  soevn: {
+    image: 'img/soevn.png',
+    alt: 'PULSE Athletic app med søvndata',
+    description: 'Få indsigt i din søvn og restitution, så du kan forstå din krops behov.',
+    features: [
+      'Dybdegående søvnanalyse',
+      'Overblik over din restitution'
+    ]
+  }
+
+};
+
+// Find elementerne i HTML
+const appButtons = document.querySelectorAll('.app_button');
+const appImage = document.querySelector('#app_image');
+const appDescription = document.querySelector('#app_description');
+const appFeatures = document.querySelectorAll('#app_feature_list li');
+
+// Gennemgå alle appens knapper
+appButtons.forEach(function (button) {
+
+  button.addEventListener('click', function () {
+
+    // Find data til den valgte appvisning
+    const selected = button.dataset.app;
+    const data = appData[selected];
+
+    // Skift telefonbillede og alt-tekst
+    appImage.src = data.image;
+    appImage.alt = data.alt;
+
+    // Skift beskrivelse
+    appDescription.textContent = data.description;
+
+    // Skift de to funktioner
+    appFeatures[0].textContent = data.features[0];
+    appFeatures[1].textContent = data.features[1];
+
+    // Fjern aktiv tilstand fra alle knapper
+    appButtons.forEach(function (item) {
+      item.classList.remove('is-active');
+      item.setAttribute('aria-pressed', 'false');
+    });
+
+    // Gør den valgte knap aktiv
+    button.classList.add('is-active');
+    button.setAttribute('aria-pressed', 'true');
+
+  });
+
+});
