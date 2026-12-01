@@ -166,9 +166,7 @@ menu.addEventListener('click', function (event) {
   }
 });
 
-/* ==================================
-   3. op-tæller Animation
-   ================================== */
+ /*------- 3. op-tæller Animation ------- */
 
 // Find alle tal, der skal animeres
 const counters = document.querySelectorAll('[data-target]');//Finder alle elementer med data-target.
@@ -213,9 +211,8 @@ counters.forEach(function (counter) {
   counterObserver.observe(counter);
 });
 
-/* ==================================
-   4. RESTITUTION - STATUSLINJE
-   ================================== */
+
+/*------- 4. RESTITUTION - STATUSLINJE ------- */
 
 // Find statuslinjen
 const recoveryBar = document.querySelector('.recovery_bar');
@@ -242,30 +239,31 @@ if (recoveryBar) {
   recoveryObserver.observe(recoveryBar);
 }
 
-/* ==================================
-   5. VALG AF SPORTSGREN
-   ================================== */
+/*------- 5. VALG AF SPORTSGREN ------- */
 
 // Find alle sportskort
-const sportCards = document.querySelectorAll('.sport_card');
+const sportCards = document.querySelectorAll('.sport_card'); //Finder alle sportskort.
 
 // Gennemgå hvert sportskort
-sportCards.forEach(function (card) {
+sportCards.forEach(function (card) { //Gennemgår kortene ét ad gangen.
 
   const button = card.querySelector('.sport_title');
 
-  button.addEventListener('click', function () {
+  button.addEventListener('click', function () { //Lytter efter et klik.
 
     // Gør alle sportskort inaktive
     sportCards.forEach(function (item) {
-      item.classList.remove('is-active');
+      item.classList.remove('is-active'); //Fjerner en CSS-klasse.
       item.querySelector('.sport_title')
         .setAttribute('aria-expanded', 'false');
     });
 
     // Gør det valgte sportskort aktivt
-    card.classList.add('is-active');
-    button.setAttribute('aria-expanded', 'true');
+    card.classList.add('is-active'); //Tilføjer en CSS-klasse.
+    button.setAttribute('aria-expanded', 'true');//Opdaterer en HTML-attribut.
 
   });
-});x
+}); 
+
+/*Jeg har valgt klik på overskrifterne frem for hover, 
+så interaktionen også kan fungere på touchskærme og med tastatur.*/

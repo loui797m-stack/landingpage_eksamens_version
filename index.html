@@ -23,15 +23,10 @@
         <a href="#hero" class="nav_logo">
           <img src="img/Logo1.svg" alt="PULSE logo" />
         </a>
-        <button
-          class="nav_toggle"
-          aria-expanded="false"
-          aria-controls="menu"
-          aria-label="Åbn menu"
-        >
+        <button class="nav_toggle" aria-expanded="false" aria-controls="menu">
           ☰
         </button>
-        <nav id="menu" class="nav_links" aria-label="Hovedmenu">
+        <nav id="menu" class="nav_links">
           <a href="#funktioner">Funktioner</a>
           <a href="#restitution">Restitution</a>
           <a href="#specifikationer">Specifikationer</a>
@@ -82,11 +77,7 @@
         </div>
       </div>
 
-      <section
-        id="nøgletal"
-        class="section section--light stats"
-        aria-label="Produktets nøgletal"
-      >
+      <section id="nøgletal" class="section section--light stats">
         <ul class="container stats_list">
           <li class="stats_row">
             <span class="stats_number" data-target="10">10</span>
@@ -108,11 +99,7 @@
         </ul>
       </section>
 
-      <section
-        id="funktioner"
-        class="section features"
-        aria-label="Produktets funktioner"
-      >
+      <section id="funktioner" class="section features">
         <div class="container features_layout">
           <figure class="features_watch">
             <img src="img/graphiteBlack.png" alt="PULSE Core sportsur" />
@@ -207,8 +194,118 @@
           </li>
         </ul>
       </section>
-      <section id="dag">…</section>
-      <section id="app">…</section>
+
+      <!-- En dag med PULSE Core -->
+      <section id="dag" class="section section--light day">
+        <header class="container day_header">
+          <span class="section_arrow" aria-hidden="true">↗</span>
+          <h2>Eksempel på en dag</h2>
+          <p>En hel dag med PULSE Core</p>
+        </header>
+
+        <!-- ol: Ordered list, en liste, hvor rækkefølgen har betydning.-->
+        <ol class="container day_list">
+          <li class="day_card">
+            <time datetime="07:12">07:12</time>
+            <!--Angiver et tidspunkt. datetime: Gør tidspunktet maskinlæsbart.-->
+            <span class="day_icon" aria-hidden="true">🚴</span>
+            <h3>Morgen cykling</h3>
+            <p>
+              Log cykelturen til arbejde med præcis GPS og pulsmåling. Se din
+              formkurve med det samme.
+            </p>
+            <span class="day_data">6.02 KM · 142 BPM</span>
+          </li>
+
+          <li class="day_card">
+            <time datetime="12:15">12:15</time>
+            <span class="day_icon" aria-hidden="true">🏋</span>
+            <h3>Styrketræning</h3>
+            <p>
+              Automatisk registrering af sæt, gentagelser og puls under
+              træningen i fitnesscentret.
+            </p>
+            <span class="day_data">45 MIN · 325 KCAL</span>
+          </li>
+
+          <li class="day_card">
+            <time datetime="17:30">17:30</time>
+            <span class="day_icon" aria-hidden="true">🏃</span>
+            <h3>Aftenløbetur</h3>
+            <p>
+              Track rute, distance, tid og tempo. PULSE Core giver præcis
+              indsigt i din restitution.
+            </p>
+            <span class="day_data">6.02 KM · 0:52:27</span>
+          </li>
+
+          <li class="day_card">
+            <time datetime="23:10">23:10</time>
+            <span class="day_icon" aria-hidden="true">🌜</span>
+            <h3>Natterestitution</h3>
+            <p>
+              Dybdegående søvnanalyse og hvilepuls måles natten over, så du
+              vågner klar og restitueret.
+            </p>
+            <span class="day_data">SØVNSCORE: 88 · 52 BPM</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- PULSE Athletic App -->
+      <section id="app" class="section app">
+        <article class="container app_layout">
+          <!-- Telefonvisning -->
+          <figure class="app_phone">
+            <img
+              id="app_image"
+              src="img/puls.png"
+              alt="PULSE Athletic app med pulsoversigt"
+            />
+          </figure>
+
+          <!-- App information -->
+          <section class="app_content">
+            <p class="app_label">PULSE Athletic · Appen</p>
+
+            <h2>
+              Altid forbundet<br />
+              Dine data, lige ved hånden<br />
+              <span>Pulse Core</span>
+            </h2>
+
+            <!-- Valg af appvisning -->
+            <nav class="app_buttons">
+              <button type="button" class="app_button is-active">Puls</button>
+
+              <button type="button" class="app_button">Uge</button>
+
+              <button type="button" class="app_button">Løb</button>
+
+              <button type="button" class="app_button">Søvn</button>
+            </nav>
+
+            <p id="app_description">
+              Følg din puls døgnet rundt, se præcise tendenser og få fuldt
+              overblik over din træning direkte på telefonen. Appen
+              synkroniserer automatisk med dit PULSE Core ur, så du altid har
+              præcis indsigt i dit helbred og din ydeevne.
+            </p>
+
+            <section class="app_features">
+              <img src="img/graphiteBlack.png" alt="PULSE Core sportsur" />
+
+              <ul>
+                <li>Præcis pulsmåling og HRV-analyse</li>
+                <li>Automatisk synkronisering med PULSE Core</li>
+              </ul>
+            </section>
+
+            <p class="app_availability">Fås til iOS og Android</p>
+          </section>
+        </article>
+      </section>
+
       <section id="specifikationer">…</section>
       <section id="farver">…</section>
       <section id="anmeldelser">…</section>

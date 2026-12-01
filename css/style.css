@@ -849,3 +849,161 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
     align-items: flex-start;
   }
 }
+
+/* =========================
+   EKSEMPEL PÅ EN DAG
+   ========================= */
+
+/*sektionens overskrift*/
+.day_header {
+  position: relative;
+  padding-bottom: var(--space-7);
+}
+
+.day_header h2,
+.day_header p {
+  margin-left: 32px;
+}
+
+.day_header .section_arrow { /*Her genbruger jeg .section_arrow fra sportssektionen.*/
+  position: absolute;
+  top: 0;
+  left: 64px;
+}
+
+.day_header p {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: var(--space-1);
+  margin-bottom: 0;
+}
+
+/*kortenes layout*/
+
+/* Fire kolonner med aktivitetskort */
+.day_list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  list-style: none;
+  margin-block: 0;
+}
+
+/* Fælles design for alle kort */
+.day_card {
+  background: var(--bg-primary);
+  color: var(--text-primary-dark);
+  border: 1px solid var(--accent);
+  padding: var(--space-3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/*typografi og indhold*/
+
+/* Tidspunkt på kortet */
+.day_card time {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 100px); /*800px er fast på 40px. - 800px og 2000px skalerer flydende. - 2000px er fast på 100px.*/
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+/* Aktivitetsikon */
+.day_icon {
+  color: var(--accent);
+  font-size: 24px;
+}
+
+/* Aktivitetens overskrift */
+.day_card h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+/* Beskrivelse */
+.day_card p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-muted-dark);
+  margin: 0 0 var(--space-2);
+}
+
+/* Aktivitetsdata */
+.day_data {
+  background: var(--text-muted-light);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 24px;
+  padding: 8px;
+  margin-top: auto; /*Det skubber aktivitetsdataene ned i bunden af kortet, når der er ledig plads.*/
+}
+/* Skrå overgang til app-sektionen */
+.day {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 100px),/*gør det muligt at lave beregninger i CSS.*/
+    49% 100%,
+    0 100%
+  );
+
+  padding-bottom: 150px;
+}
+
+/* kort - tablet */
+@media (max-width: 1024px) {
+
+  .day_list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .day_card time {
+    font-size: 64px;
+  }
+}
+
+/* kort - mobil */
+@media (max-width: 768px) {
+
+  .day {
+    padding-bottom: 80px;
+
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 32px),
+      49% 100%,
+      0 100%
+    );
+  }
+
+  .day_header {
+    padding-bottom: var(--space-4);
+  }
+
+  .day_header .section_arrow {
+    left: 24px;
+  }
+
+  .day_list {
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+  .day_header h2 {
+    font-size: clamp(32px, 8vw, 64px);
+  }
+
+  .day_header p {
+    font-size: 18px;
+  }
+}
