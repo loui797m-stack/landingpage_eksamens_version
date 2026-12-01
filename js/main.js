@@ -27,36 +27,39 @@ const pulseCore = {
   ],
 };
 
-// Gennemgå hvert element
+// Find alle HTML-elementer, der har data-spec.
+var specElementer = document.querySelectorAll('[data-spec]');
+
+// Gå igennem hvert element, vi fandt.
 specElementer.forEach(function (element) {
 
-  // Hent egenskabens navn fra data-spec
-  const egenskab = element.dataset.spec;
+  // Find ud af, hvilken produktinformation elementet skal vise.
+  // Fx betyder data-spec="batteri", at vi skal hente batteritiden.
+  var navnPaaData = element.dataset.spec;
 
-  // Hent egenskabens værdi fra produktobjektet
-  const vaerdi = pulseCore[egenskab];
+  // Hent informationen fra vores produktdata.
+  var vaerdi = pulseCore[navnPaaData];
 
-  // Hvis værdien er en tekststreng, vises den direkte
+  // Hvis informationen er tekst, sættes den ind på hjemmesiden.
   if (typeof vaerdi === 'string') {
     element.textContent = vaerdi;
   }
 
-  // Hvis egenskaben er farver, skal arrayet behandles
-  else if (egenskab === 'farver') {
+  // Farverne er en liste, så vi samler navnene til én tekst.
+  if (navnPaaData === 'farver') {
 
-    // Opret et tomt array til farvenavnene
-    const farveNavne = [];
+    var farveNavne = [];
 
-    // Gennemgå farverne og tilføj deres navne
+    // Hent navnet på hver farve fra listen.
     pulseCore.farver.forEach(function (farve) {
       farveNavne.push(farve.navn);
     });
 
-    // Saml farvenavnene til én tekststreng
+    // Sæt farvenavnene sammen med en prik imellem.
     element.textContent = farveNavne.join(' · ');
   }
-
 });
+
 /* ----------------------------------------------------------
    2. MENU
 
@@ -108,8 +111,8 @@ var sectionObserver = new IntersectionObserver(
 
   // Bestemmer, hvornår en sektion tæller som synlig.
   {
-  rootMargin: '-20% 0px -20% 0px'
-}
+    rootMargin: '-40% 0px -55% 0px'
+  }
 );
 
 
