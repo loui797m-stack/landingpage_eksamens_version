@@ -1,8 +1,13 @@
 
 /* ==========================================================
    PULSE Core V2 – main.js
-   Rækkefølge: 1) produktdata  2) menu  3) count-up  4) faner
-               5) farvevælger  6) køb-feedback
+
+   1. Produktdata og specifikationer
+   2. Navigation og mobilmenu
+   3. Count-up animation
+   4. Restitution – statuslinje
+   5. Valg af sportsgren
+   6. PULSE Athletic App
    ========================================================== */
 
 /* 1) PRODUKTDATA (OOUX: et objekt, en sandhed)
@@ -22,39 +27,36 @@ const pulseCore = {
   ],
 };
 
-// Find alle HTML-elementer, der har data-spec.
-var specElementer = document.querySelectorAll('[data-spec]');
-
-// Gå igennem hvert element, vi fandt.
+// Gennemgå hvert element
 specElementer.forEach(function (element) {
 
-  // Find ud af, hvilken produktinformation elementet skal vise.
-  // Fx betyder data-spec="batteri", at vi skal hente batteritiden.
-  var navnPaaData = element.dataset.spec;
+  // Hent egenskabens navn fra data-spec
+  const egenskab = element.dataset.spec;
 
-  // Hent informationen fra vores produktdata.
-  var vaerdi = pulseCore[navnPaaData];
+  // Hent egenskabens værdi fra produktobjektet
+  const vaerdi = pulseCore[egenskab];
 
-  // Hvis informationen er tekst, sættes den ind på hjemmesiden.
+  // Hvis værdien er en tekststreng, vises den direkte
   if (typeof vaerdi === 'string') {
     element.textContent = vaerdi;
   }
 
-  // Farverne er en liste, så vi samler navnene til én tekst.
-  if (navnPaaData === 'farver') {
+  // Hvis egenskaben er farver, skal arrayet behandles
+  else if (egenskab === 'farver') {
 
-    var farveNavne = [];
+    // Opret et tomt array til farvenavnene
+    const farveNavne = [];
 
-    // Hent navnet på hver farve fra listen.
+    // Gennemgå farverne og tilføj deres navne
     pulseCore.farver.forEach(function (farve) {
       farveNavne.push(farve.navn);
     });
 
-    // Sæt farvenavnene sammen med en prik imellem.
+    // Saml farvenavnene til én tekststreng
     element.textContent = farveNavne.join(' · ');
   }
-});
 
+});
 /* ----------------------------------------------------------
    2. MENU
 
@@ -106,8 +108,8 @@ var sectionObserver = new IntersectionObserver(
 
   // Bestemmer, hvornår en sektion tæller som synlig.
   {
-    rootMargin: '-40% 0px -55% 0px'
-  }
+  rootMargin: '-20% 0px -20% 0px'
+}
 );
 
 
@@ -273,7 +275,7 @@ så interaktionen også kan fungere på touchskærme og med tastatur.*/
 // Data til appens fire visninger
 const appData = {
 
-  puls: {
+  puls: { //Nested object
     image: 'img/puls.png',
     alt: 'PULSE Athletic app med pulsoversigt',
     description: 'Følg din puls døgnet rundt, se præcise tendenser og få fuldt overblik over din træning direkte på telefonen. Appen synkroniserer automatisk med dit PULSE Core ur, så du altid har præcis indsigt i dit helbred og din ydeevne.',
@@ -327,18 +329,18 @@ appButtons.forEach(function (button) {
   button.addEventListener('click', function () {
 
     // Find data til den valgte appvisning
-    const selected = button.dataset.app;
-    const data = appData[selected];
+    const selected = button.dataset.app; //Henter værdien fra knappens data-app-attribut. Hvis du klikker på Løb, bliver værdien loeb.
+    const data = appData[selected]; //Finder det objekt, der passer til brugerens valg.
 
     // Skift telefonbillede og alt-tekst
-    appImage.src = data.image;
+    appImage.src = data.image; //Ændrer billedets src-attribut i HTML, så browseren viser et andet billede.
     appImage.alt = data.alt;
 
     // Skift beskrivelse
     appDescription.textContent = data.description;
 
     // Skift de to funktioner
-    appFeatures[0].textContent = data.features[0];
+    appFeatures[0].textContent = data.features[0]; //Henter første og anden værdi fra vores array
     appFeatures[1].textContent = data.features[1];
 
     // Fjern aktiv tilstand fra alle knapper
@@ -349,7 +351,7 @@ appButtons.forEach(function (button) {
 
     // Gør den valgte knap aktiv
     button.classList.add('is-active');
-    button.setAttribute('aria-pressed', 'true');
+    button.setAttribute('aria-pressed', 'true'); //setAttribute() er en JavaScript-metode, der bruges til at tilføje eller ændre en HTML-attribut på et element i DOM'en.
 
   });
 
