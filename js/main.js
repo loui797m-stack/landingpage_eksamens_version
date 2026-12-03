@@ -1,13 +1,6 @@
 
 /* ==========================================================
    PULSE Core V2 – main.js
-
-   1. Produktdata og specifikationer
-   2. Navigation og mobilmenu
-   3. Count-up animation
-   4. Restitution – statuslinje
-   5. Valg af sportsgren
-   6. PULSE Athletic App
    ========================================================== */
 
 /* 1) PRODUKTDATA (OOUX: et objekt, en sandhed)
