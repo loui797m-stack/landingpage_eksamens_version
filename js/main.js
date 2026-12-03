@@ -20,11 +20,26 @@ const pulseCore = {
   vandtaethed: '5 ATM',
   forbindelse: 'Bluetooth 5.3',
   vaegt: '47 gram',
-  farver: [
-    { id: 'graphite', navn: 'Graphite Black', hex: '#1C1C1E' },
-    { id: 'titanium', navn: 'Titanium Grey', hex: '#8E9196' },
-    { id: 'forest', navn: 'Forest Green', hex: '#2F4A3A' },
-  ],
+ farver: [
+  {
+    id: 'graphite',
+    navn: 'Graphite Black',
+    hex: '#1C1C1E',
+    billede: 'img/graphiteBlack.png'
+  },
+  {
+    id: 'titanium',
+    navn: 'Titanium Grey',
+    hex: '#8E9196',
+    billede: 'img/titaniumGrey.png'
+  },
+  {
+    id: 'forest',
+    navn: 'Forest Green',
+    hex: '#2F4A3A',
+    billede: 'img/forestGreen.png'
+  }
+],
 };
 
 // Find alle HTML-elementer, der har data-spec.
@@ -355,6 +370,65 @@ appButtons.forEach(function (button) {
     // Gør den valgte knap aktiv
     button.classList.add('is-active');
     button.setAttribute('aria-pressed', 'true'); //setAttribute() er en JavaScript-metode, der bruges til at tilføje eller ændre en HTML-attribut på et element i DOM'en.
+
+  });
+
+});
+
+/* ------- FARVEVÆLGER --------- */
+
+// Henter alle tre farveknapper fra DOM som en NodeList
+const colorButtons = document.querySelectorAll('.color_button');
+
+// Henter produktbilledet og overskriften via deres id
+const colorImage = document.querySelector('#color_image');
+const colorName = document.querySelector('#color_name');
+
+// Gennemgår alle tre farveknapper med forEach
+// Parameteren button repræsenterer den aktuelle knap
+colorButtons.forEach(function (button) {
+
+  // Tilføjer en event listener til hver knap
+  // Funktionen nedenfor udføres først ved et klik
+  button.addEventListener('click', function () {
+
+    // Henter værdien fra knappens data-color-attribut
+    // Værdien gemmes som en string
+    const selectedColor = button.dataset.color;
+
+    // Gennemgår arrayet farver i objektet pulseCore
+    // Parameteren farve repræsenterer det aktuelle farveobjekt
+    const color = pulseCore.farver.find(function (farve) {
+
+      // Sammenligner objektets id med den valgte farves id
+      // find stopper ved første match og returnerer objektet
+      return farve.id === selectedColor;
+    });
+
+    // Ændrer billedets filsti til den valgte farves billede
+    colorImage.src = color.billede;
+
+    // Sammensætter to strings til billedets alternative tekst
+    colorImage.alt = 'PULSE Core i ' + color.navn;
+
+    // Ændrer overskriftens tekst til den valgte farves navn
+    colorName.textContent = color.navn;
+
+    // Indre forEach gennemgår alle tre knapper igen
+    // Parameteren btn repræsenterer den aktuelle knap
+    colorButtons.forEach(function (btn) {
+
+      // Fjerner den aktive CSS-klasse fra alle knapper
+      btn.classList.remove('is-active');
+
+      // Nulstiller knappernes tilstand for tilgængelighed
+      btn.setAttribute('aria-pressed', 'false');
+
+    });
+
+    // Tilføjer den aktive CSS-klasse til den klikkede knap
+    // CSS sørger for, at teksten bliver orange
+    button.classList.add('is-active');
 
   });
 
