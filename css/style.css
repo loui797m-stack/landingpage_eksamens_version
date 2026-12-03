@@ -1371,3 +1371,205 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
     margin-bottom: var(--space-4);
   }
 }
+
+/* ------- ANMELDELSER --------- */
+
+.reviews {
+  background: var(--bg-primary);
+  color: var(--text-primary-dark);
+}
+
+/* Overskrift og orange pil */
+.reviews_header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin-bottom: var(--space-7);
+}
+
+.reviews_arrow {
+  color: var(--accent);
+  font-size: 24px;
+}
+
+/* Nulstiller browserens standardmargin */
+.review {
+  margin: 0;
+}
+
+.review blockquote {
+  margin: 0;
+}
+
+/* Anmeldelsens citat */
+#review_quote {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 72px);
+  line-height: 1.3;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Anmeldelsens afsender */
+#review_author {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: var(--space-3);
+}
+
+/* Navigation mellem anmeldelser */
+.reviews_controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Pileknapper */
+.reviews_controls button {
+  width: 80px;
+  height: 80px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-primary-dark);
+  font-size: 28px;
+  cursor: pointer;
+   transition: background 0.3s ease;
+}
+
+/* Hover-effekt */
+.reviews_controls button:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* Tæller mellem knapperne */
+#review_counter {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .reviews_header {
+    margin-bottom: var(--space-5);
+  }
+
+  .reviews_controls button {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+  .reviews_header {
+    margin-bottom: var(--space-4);
+  }
+
+  #review_quote {
+    font-size: clamp(24px, 6vw, 40px);
+  }
+
+  #review_author {
+    font-size: 14px;
+  }
+
+  .reviews_controls {
+    margin-top: var(--space-4);
+    justify-content: center;
+  }
+
+  .reviews_controls button {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* ------- KØBSSEKTION --------- */
+
+.purchase {
+  background: var(--accent);
+  color: var(--text-primary-light);
+  border-radius: 0 0 24px 24px; /*Rækkefølgen starter i øverste venstre hjørne og fortsætter med uret.*/
+}
+
+/* Produktnavn */
+.purchase_label {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: var(--space-6);
+}
+
+/* Stor CTA-overskrift */
+.purchase_title {
+  font-size: clamp(48px, 10vw, 144px);
+  max-width: 1200px;
+  margin-bottom: var(--space-6);
+}
+
+/* Nederste del med pris og købsknap */
+.purchase_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /*Flugter elementerne langs bunden.*/
+  gap: var(--space-4);
+  border-top: 1px solid var(--bg-primary);
+  padding-top: var(--space-3);
+}
+
+/* Pris */
+.purchase_price {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5vw, 80px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: var(--space-3);
+}
+
+/* Købsfordele */
+.purchase_benefits {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Sort variant af vores eksisterende knap */
+.purchase_button {
+  background: var(--bg-primary);
+  color: var(--text-primary-dark);
+}
+
+.purchase_button:hover {
+  background: var(--graphite-black);
+}
+
+* Tablet */
+@media (max-width: 1024px) {
+  .purchase_label {
+    font-size: 24px;
+    margin-bottom: var(--space-5);
+  }
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+  .purchase_label {
+    font-size: 18px;
+    margin-bottom: var(--space-4);
+  }
+
+  .purchase_title {
+    margin-bottom: var(--space-5);
+  }
+
+  .purchase_bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .purchase_button {
+    width: 100%;
+  }
+}

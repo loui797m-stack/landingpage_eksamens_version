@@ -417,8 +417,62 @@
         </article>
       </section>
 
-      <section id="anmeldelser">…</section>
-      <section id="koeb">…</section>
+      <!-- Anmeldelser -->
+      <section id="anmeldelser" class="section reviews">
+        <article class="container">
+          <!-- Sektionens overskrift -->
+          <header class="reviews_header">
+            <span class="reviews_arrow" aria-hidden="true">↗</span>
+            <h2>Anmeldelser</h2>
+          </header>
+
+          <!-- Den aktuelle anmeldelse -->
+          <figure class="review">
+            <!--Grupperer selvstændigt indhold med en eventuel billedtekst eller forklaring.-->
+            <blockquote>
+              <!--Angiver, at teksten er et længere citat.-->
+              <p id="review_quote">
+                “Det første armbånd, hvor pulstallene stemmer med mit brystbælte
+                under styrketræning.”
+              </p>
+            </blockquote>
+
+            <figcaption id="review_author">Stine, 24, svømmer</figcaption>
+            <!--Beskriver indholdet i figure – her citatets afsender. -->
+          </figure>
+
+          <!-- Navigation mellem anmeldelser -->
+          <nav class="reviews_controls">
+            <button type="button" id="review_prev">←</button>
+
+            <span id="review_counter">01/03</span>
+
+            <button type="button" id="review_next">→</button>
+          </nav>
+        </article>
+      </section>
+      <!-- Købssektion -->
+      <section id="koeb" class="section purchase">
+        <article class="container">
+          <p class="purchase_label">PULSE · CORE</p>
+
+          <h2 class="purchase_title">Klar til at høre, hvad din krop siger?</h2>
+
+          <footer class="purchase_bottom">
+            <section class="purchase_info">
+              <p id="purchase_price" class="purchase_price">1.299 kr.</p>
+
+              <p class="purchase_benefits">
+                Fri fragt · 2 års reklamationsret · 30 dages returret
+              </p>
+            </section>
+
+            <button type="button" class="btn purchase_button">
+              Køb · PULSE Core →
+            </button>
+          </footer>
+        </article>
+      </section>
     </main>
     <footer>…</footer>
     <script src="js/main.js" defer></script>

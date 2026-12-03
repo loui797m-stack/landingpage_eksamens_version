@@ -433,3 +433,90 @@ colorButtons.forEach(function (button) {
   });
 
 });
+
+/* ------- ANMELDELSER --------- */
+
+// Array med tre anmeldelsesobjekter
+const reviews = [
+  {
+    citat: 'Det første armbånd, hvor pulstallene stemmer med mit brystbælte under styrketræning.',
+    afsender: 'Stine, 24, svømmer'
+  },
+  {
+    citat: 'Jeg oplader det kun én gang om ugen. Det er derfor, jeg bærer det hver dag.',
+    afsender: 'Jonas, 23, løber'
+  },
+  {
+    citat: 'En kæmpe anbefaling! Det er den perfekte kombination af funktionalitet, godt design og en pris, der er til at betale på SU.',
+    afsender: 'Mads, 27, crossfitter'
+  }
+];
+
+// Holder styr på den aktuelle anmeldelses indeks
+let currentReview = 0; //Med const ville vi ikke kunne tildele variablen en ny værdi.
+
+// Henter elementer fra HTML DOM
+const reviewQuote = document.querySelector('#review_quote');
+const reviewAuthor = document.querySelector('#review_author');
+const reviewCounter = document.querySelector('#review_counter');
+const reviewPrev = document.querySelector('#review_prev');
+const reviewNext = document.querySelector('#review_next');
+
+// Funktion til at opdatere anmeldelsen
+function updateReview() { //Deklarerer en navngiven funktion.
+
+  // Henter anmeldelsesobjektet ud fra det aktuelle indeks
+  const review = reviews[currentReview]; //Henter et objekt fra arrayet ved hjælp af et variabelt indeks.
+
+  // Opdaterer citatet
+  reviewQuote.textContent = '“' + review.citat + '”';
+
+  // Opdaterer afsenderen
+  reviewAuthor.textContent = review.afsender;
+
+  // Opdaterer tælleren
+  reviewCounter.textContent =
+    '0' + (currentReview + 1) + '/0' + reviews.length; //Returnerer antallet af elementer i arrayet.
+            //Lægger 1 til indekset.
+}
+// Lytter efter klik på næste-knappen
+reviewNext.addEventListener('click', function () {
+
+  // Går videre til næste indeks
+  currentReview = currentReview + 1; //Ændrer variablens værdi ved at lægge 1 til.
+
+  // Starter forfra, hvis vi når slutningen af arrayet
+  if (currentReview >= reviews.length) {
+    currentReview = 0;
+  }
+
+  // Kalder funktionen og opdaterer HTML
+  updateReview();
+
+});
+// Lytter efter klik på forrige-knappen
+reviewPrev.addEventListener('click', function () {
+
+  // Går tilbage til forrige indeks
+  currentReview = currentReview - 1; //Trækker 1 fra variablens værdi.
+
+  // Går til sidste anmeldelse, hvis indekset bliver negativt
+  if (currentReview < 0) { //Udfører kun koden indeni, hvis betingelsen er sand.
+    currentReview = reviews.length - 1;//Indekset på det sidste element.
+  }
+
+  // Kalder funktionen og opdaterer HTML
+  updateReview();
+
+});
+
+// Viser den første anmeldelse ved indlæsning
+updateReview();
+
+/* ------- KØBSSEKTION --------- */
+
+// Henter priselementet fra DOM
+const purchasePrice = document.querySelector('#purchase_price');
+
+// Viser prisen fra produktobjektet
+purchasePrice.textContent = pulseCore.pris;
