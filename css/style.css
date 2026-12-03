@@ -53,6 +53,10 @@ img {
   display: block; /*får et HTML-element til at opføre sig som en blok*/
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Fælles styling for overskrifter */
 h1, h2 {
   font-family: var(--font-display); /* Overskriftens skrifttype */
@@ -241,16 +245,25 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   background-position: center;
   background-repeat: no-repeat;
   min-height: 820px;
+  /* Skrå afslutning, der følger tickerens vinkel */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 5.24vw),
+    0 100%
+  );
 }
+
 
 /* Heroens indhold og placering */
 .hero .container {
+  position: relative;
   min-height: 820px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding-top: 32px;
-  padding-bottom: 64px;
+  padding-bottom: 128px;
 }
 /* Heroens produktnavn */
 .hero_label {
@@ -272,16 +285,6 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   max-width: 400px;
   font-size: 16px;
   margin: 0;
-}
-
-.hero .container {
-  position: relative;
-  min-height: 820px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: 32px;
-  padding-bottom: 64px;
 }
 /* Placering af pulsmåling */
 .hero_bpm {
@@ -328,11 +331,13 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   background: var(--accent);
   color: var(--text-primary-light);
   padding-block: var(--space-2);
-  transform: skewY(-3deg); /*Bjælken skrånes, men siderne forbliver lodrette.*/
+  transform: skewY(-3deg);
   overflow: hidden;
-/* Overlapper sektionerne over og under */
-  margin-top: -32px; /*Trækker tickeren op over heroens baggrundsbillede.*/
-  margin-bottom: -32px; /*Trækker den næste sektion tættere på tickeren.*/
+
+/* Overlapper hero- og statistiksektionen */
+  margin-top: -38px;
+  margin-bottom: -38px;
+
   position: relative;
   z-index: 2;
 }
@@ -403,10 +408,6 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
-  }
-
-  .hero_text {
-    font-size: 16px;
   }
 
   .ticker_track {
@@ -1545,7 +1546,7 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   background: var(--graphite-black);
 }
 
-* Tablet */
+/* Tablet */
 @media (max-width: 1024px) {
   .purchase_label {
     font-size: 24px;
@@ -1572,4 +1573,175 @@ h2 { font-size: clamp(48px, 8vw, 120px); }
   .purchase_button {
     width: 100%;
   }
+}
+/* ------- FOOTER --------- */
+
+.site_footer {
+  background: var(--bg-primary);
+  color: var(--text-muted-dark);
+  padding-top: var(--space-4);
+  font-size: 16px;
+}
+
+/* Grid med fem kolonner */
+.footer_grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr; /*7 fractions, som fordeler den tilgængelige plads efter vores gap er trukket fra.*/
+  gap: var(--space-4);
+  border-top: 1px solid var(--border-light);
+  padding-block: var(--space-3) var(--space-5);
+}
+
+/* Brand */
+.footer_logo {
+  width: 200px;
+  max-width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.footer_brand p {
+  max-width: 280px;
+}
+
+/* Sociale medier */
+.footer_socials {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-4);
+}
+
+.footer_socials img {
+  width: 24px;
+}
+
+/* Overskrifter */
+.footer_links h3 {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary-dark);
+  margin-bottom: var(--space-3);
+}
+
+/* Linklister */
+.footer_links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer_links a {
+  color: var(--text-muted-dark);
+  text-decoration: none;
+}
+
+.footer_links a:hover {
+  color: var(--accent);
+}
+
+/* Sidste kolonne */
+.footer_actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Tilbage til toppen */
+.footer_top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary-dark);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.footer_top span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--border-light);
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.footer_top:hover span {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* App Store og Google Play */
+.footer_apps {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.footer_apps img {
+  width: 120px;
+}
+
+/* Nederste række */
+.footer_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border-light);
+  padding-block: var(--space-4);
+}
+
+/* Betalingsmuligheder */
+.footer_payment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.footer_payment img {
+  width: 40px;
+}
+/* Tablet */
+@media (max-width: 1024px) {
+  .footer_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer_actions {
+    gap: var(--space-4);
+  }
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+  .footer_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer_brand {
+    grid-column: 1 / -1; /*Det betyder, at elementet starter ved den første gridlinje og slutter ved den sidste gridlinje.*/
+  }
+
+  .footer_actions {
+    grid-column: 1 / -1;
+  }
+
+  .footer_bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.hero .container {
+  padding-bottom: 100px;
 }

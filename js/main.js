@@ -520,3 +520,5 @@ const purchasePrice = document.querySelector('#purchase_price');
 
 // Viser prisen fra produktobjektet
 purchasePrice.textContent = pulseCore.pris;
+
+//Hvis vi senere ændrer prisen i produktobjektet, bliver den viste pris automatisk opdateret, næste gang siden indlæses.
