@@ -64,7 +64,7 @@ specElementer.forEach(function (element) {
     });
 
     // Sæt farvenavnene sammen med en prik imellem.
-    element.textContent = farveNavne.join(' · ');
+    element.textContent = farveNavne.join(' - ');
   }
 });
 
